@@ -1,0 +1,472 @@
+/* =========================
+   ASCII UI THEME
+   ========================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: black;
+  color: white;
+  font-family: monospace;
+}
+
+#game-ui-screen button {
+  background: black;
+  color: white;
+  border: 1px solid white;
+  padding: 10px 20px;
+  font-family: monospace;
+  cursor: pointer;
+}
+
+#game-ui-screen button:hover,
+#game-ui-screen button:focus-visible {
+  background: white;
+  color: black;
+}
+
+.how-to-page {
+  box-sizing: border-box;
+  width: min(900px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid white;
+  background: black;
+  color: white;
+  text-align: left;
+}
+
+.how-to-page h1,
+.how-to-page h2,
+.how-to-page h3,
+.how-to-page p {
+  margin-top: 0;
+}
+
+.how-to-page h1 {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.how-to-intro {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.how-to-section {
+  margin-top: 22px;
+}
+
+.how-to-section h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid white;
+}
+
+.how-to-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-to-controls li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.how-to-controls li span {
+  margin-left: 6px;
+}
+
+.how-to-page kbd,
+.how-to-page code {
+  padding: 2px 6px;
+  border: 1px solid #888;
+  color: white;
+  font: inherit;
+}
+
+.how-to-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.how-to-tool {
+  padding: 14px;
+  border: 1px solid #777;
+}
+
+.how-to-tool h3 {
+  margin-bottom: 8px;
+}
+
+.how-to-tool p {
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.how-to-tool code {
+  overflow-wrap: anywhere;
+}
+
+.how-to-button {
+  display: block;
+  margin: 24px auto 0;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* =========================
+   HOTBAR
+   ========================= */
+
+#hotbar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 4px;
+
+  padding: 4px;
+
+  background: black;
+  border: 1px solid white;
+
+  z-index: 10;
+}
+
+.slot {
+  width: 50px;
+  height: 50px;
+
+  border: 1px solid white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: black;
+  color: white;
+
+  font-family: monospace;
+  font-weight: bold;
+
+  user-select: none;
+}
+
+.slot.active {
+  background: white;
+  color: black;
+}
+
+/* =========================
+   THERMOMETER
+   ========================= */
+
+#thermometer-display {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+
+  padding: 8px;
+
+  font-family: monospace;
+  font-size: 1.5rem;
+
+  display: none;
+  z-index: 10;
+}
+
+/* =========================
+   EMF READER
+   ========================= */
+
+#emf-meter {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  width: 280px;
+
+  padding: 12px;
+
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+
+  display: none;
+
+  z-index: 11;
+
+  font-family: monospace;
+}
+
+#emf-label {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.emf-bar {
+  width: 100%;
+  height: 16px;
+
+  border: 1px solid white;
+
+  background: black;
+
+  overflow: hidden;
+
+  margin-bottom: 8px;
+}
+
+#emf-fill {
+  height: 100%;
+
+  background: white;
+
+  transition: width 0.1s linear;
+}
+
+#emf-text {
+  color: white;
+  text-align: right;
+}
+
+/* =========================
+   JOURNAL OVERLAY
+   ========================= */
+
+#journal-overlay {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.95);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+#journal-overlay.hidden {
+  display: none;
+}
+
+/* =========================
+   JOURNAL BOX
+   ========================= */
+
+.journal-box {
+  width: 650px;
+  height: 550px;
+
+  background: black;
+  color: white;
+
+  border: 2px solid white;
+
+  font-family: monospace;
+
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+}
+
+.journal-page {
+  flex: 1;
+
+  padding: 20px;
+
+  overflow-y: auto;
+
+  margin-bottom: 45px;
+
+  line-height: 1.4;
+}
+
+.journal-page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.journal-page::-webkit-scrollbar-track {
+  background: black;
+}
+
+.journal-page::-webkit-scrollbar-thumb {
+  background: white;
+}
+
+.left-page {
+  border-right: none;
+}
+
+.ghost-entry {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px dashed white;
+}
+
+.ghost-entry h4 {
+  margin: 0 0 10px 0;
+
+  color: white;
+
+  text-transform: uppercase;
+}
+
+/* =========================
+   CHECKBOXES
+   ========================= */
+
+.evidence-section label {
+  display: block;
+
+  margin: 8px 0;
+
+  cursor: pointer;
+
+  color: white;
+}
+
+input[type="checkbox"] {
+  accent-color: white;
+}
+
+/* =========================
+   SUBMIT SECTION
+   ========================= */
+
+.submit-section {
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+#final-ghost-guess {
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+
+  padding: 8px;
+
+  font-family: monospace;
+}
+
+#submit-ghost-btn {
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+
+  padding: 8px;
+
+  font-family: monospace;
+
+  cursor: pointer;
+}
+
+#submit-ghost-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* =========================
+   HINT PAGE
+   ========================= */
+
+.hint-list {
+  padding-left: 20px;
+}
+
+.hint-list li {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.journal-footer {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 45px;
+
+  background: black;
+
+  border-top: 1px solid white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 15px;
+
+  box-sizing: border-box;
+}
+
+/* =========================
+   PAGE BUTTONS
+   ========================= */
+
+#journal-prev-btn,
+#journal-next-btn {
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+
+  padding: 4px 12px;
+
+  font-family: monospace;
+
+  cursor: pointer;
+}
+
+#journal-prev-btn:hover,
+#journal-next-btn:hover {
+  background: white;
+  color: black;
+}
+
+#journal-page-number {
+  color: white;
+}

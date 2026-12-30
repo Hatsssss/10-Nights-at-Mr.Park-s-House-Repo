@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <title>app</title>
+</head>
+
+
+<body>
+  <canvas id="bg"></canvas>
+
+
+  <div id="thermometer-display">--.-°C</div>
+  <div id="emf-meter">
+    <div id="emf-label">EMF METER</div>
+    <div class="emf-bar">
+      <div id="emf-fill"></div>
+    </div>
+    <div id="emf-text">OFF</div>
+  </div>
+  <div id="hotbar">
+    <div class="slot">1</div>
+    <div class="slot">2</div>
+    <div class="slot">3</div>
+    <div class="slot">4</div>
+    <div class="slot">5</div>
+  </div>
+
+
+  <div id="journal-overlay" class="hidden">
+    <div class="journal-box">
+      
+
+
+      <div class="journal-page">
+        <h2>Ghost Profiles</h2>
+        <div id="ghost-list"></div>
+      </div>
+
+
+      <div class="journal-page">
+        <h2>Evidence Log</h2>
+        <div class="evidence-section">
+          <label><input type="checkbox" data-evidence="freezing"> Freezing Temps</label>
+          <label><input type="checkbox" data-evidence="emf5"> EMF Level 5</label>
+          <label><input type="checkbox" data-evidence="spiritbox"> Spirit Box</label>
+        </div>
+
+
+        <hr>
+
+
+        <h3>Suspects Remaining</h3>
+        <ul id="possible-ghosts"></ul>
+      </div>
+
+
+      <div class="journal-page">
+        <h2>Browser Hints & Logs</h2>
+        <p>Pay close attention to technical phenomena occurring inside your window environment...</p>
+        <ul id="dynamic-hints-list" class="hint-list" style="max-height: 320px; overflow-y: auto; text-align: left;">
+        </ul>
+      </div>
+
+
+      <div class="journal-page">
+        <h2>Final Determination</h2>
+        <p>File your conclusive evidence and exit the premises immediately.</p>
+        <div class="submit-section">
+          <select id="final-ghost-guess">
+            <option value="">-- Select Ghost Type --</option>
+          </select>
+          <button id="submit-ghost-btn">File Report & Leave</button>
+        </div>
+      </div>
+
+
+      <div class="journal-footer">
+        <button id="journal-prev-btn">◄ Back</button>
+        <span id="journal-page-number">Page 1 / 4</span>
+        <button id="journal-next-btn">Next ►</button>
+      </div>
+
+
+    </div>
+  </div>
+
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+
+</html>
